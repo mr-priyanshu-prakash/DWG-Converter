@@ -3,6 +3,7 @@ from .libredwg_setup import ensure_libredwg
 import hashlib, logging, shutil, subprocess
 from pathlib import Path
 
+
 log = logging.getLogger(__name__)
 MAX_MB = 50
 TIMEOUT_S = 120
@@ -68,7 +69,7 @@ def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
         log.warning("dwg2dxf finished with warnings rc=%s", r.returncode)
     return dxf
 '''
-
+'''
 def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
     """Convert DWG to DXF using LibreDWG."""
 
@@ -120,6 +121,75 @@ def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
             "dwg2dxf returned warnings: %s",
             r.stderr[-1000:]
         )
+
+    return dxf
+'''
+
+def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
+    """Convert DWG to DXF using LibreDWG with diagnostic logging."""
+
+    log.info("DWG_CONVERSION_START | file=%s", dwg.name)
+
+    exe = shutil.which("dwg2dxf")
+    env = None
+
+    if exe:
+        log.info("DWG_CONVERTER_FOUND | path=%s", exe)
+    else:
+        log.warning(
+            "DWG_CONVERTER_NOT_FOUND | starting LibreDWG setup"
+        )
+
+        try:
+            log.info("LIBREDWG_SETUP_START")
+            exe, env = ensure_libredwg()
+            log.info(
+                "LIBREDWG_SETUP_COMPLETE | executable=%s", exe
+            )
+        except Exception as exc:
+            log.exception("LIBREDWG_SETUP_FAILED")
+            raise IngestError(
+                f"LibreDWG setup failed: {exc}"
+            ) from exc
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    dxf = out_dir / (Path(dwg).stem + ".dxf")
+    dxf.unlink(missing_ok=True)
+
+    log.info("DWG_TO_DXF_STARTED | file=%s", dwg.name)
+
+    try:
+        r = subprocess.run(
+            [exe, "-y", "-o", str(dxf), str(dwg)],
+            capture_output=True,
+            text=True,
+            timeout=TIMEOUT_S,
+            env=env
+        )
+
+    except subprocess.TimeoutExpired:
+        log.exception("DWG_TO_DXF_TIMEOUT")
+        raise IngestError(
+            f"DWG conversion exceeded {TIMEOUT_S} seconds."
+        )
+
+    if not dxf.exists() or dxf.stat().st_size == 0:
+        log.error(
+            "DWG_TO_DXF_FAILED | return_code=%s | stderr=%s",
+            r.returncode,
+            r.stderr[-2000:]
+        )
+        raise IngestError(
+            "DWG conversion failed. "
+            "Try exporting the drawing as DXF from AutoCAD."
+        )
+
+    log.info(
+        "DWG_TO_DXF_COMPLETE | output_size=%s | return_code=%s",
+        dxf.stat().st_size,
+        r.returncode
+    )
 
     return dxf
 
