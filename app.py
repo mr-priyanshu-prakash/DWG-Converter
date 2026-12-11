@@ -8,7 +8,11 @@ import json
 import tempfile
 from collections import OrderedDict
 from pathlib import Path
-
+import logging
+import time
+import tempfile
+from pathlib import Path
+import streamlit as st
 import pandas as pd
 import streamlit as st
 
@@ -485,7 +489,7 @@ else:
 # --------------------------------------------------
 # DRAWING LOADER
 # --------------------------------------------------
-
+'''
 @st.cache_data(
     show_spinner="Reading drawing: converting, extracting and splitting into views..."
 )
@@ -499,6 +503,51 @@ def load(name, content):
 
     return ingest(tmp)
 
+'''
+
+logger = logging.getLogger("dwg_pipeline")
+logger.setLevel(logging.INFO)
+
+
+@st.cache_data(show_spinner=False)
+def load(name, content):
+
+    started = time.time()
+
+    logger.info("PIPELINE START | file=%s | size=%s",
+                name, len(content))
+
+    try:
+        if name.lower().endswith(".json"):
+            logger.info("JSON parsing started")
+            import json
+            data = json.loads(content)
+            logger.info("JSON parsing completed")
+            return data
+
+        tmp = Path(tempfile.mkdtemp()) / name
+        tmp.write_bytes(content)
+
+        logger.info("TEMP FILE CREATED | path=%s", tmp)
+
+        logger.info("INGEST STARTED")
+        from ingest.pipeline import ingest
+
+        data = ingest(tmp)
+
+        logger.info(
+            "INGEST COMPLETED | elapsed=%.2fs",
+            time.time() - started
+        )
+
+        return data
+
+    except Exception:
+        logger.exception(
+            "PIPELINE FAILED | elapsed=%.2fs",
+            time.time() - started
+        )
+        raise
 
 # --------------------------------------------------
 # DRAWING ANALYSIS
