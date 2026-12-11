@@ -489,25 +489,6 @@ else:
 # --------------------------------------------------
 # DRAWING LOADER
 # --------------------------------------------------
-'''
-@st.cache_data(
-    show_spinner="Reading drawing: converting, extracting and splitting into views..."
-)
-def load(name, content):
-
-    if name.lower().endswith(".json"):
-        return json.loads(content)
-
-    tmp = Path(tempfile.mkdtemp()) / name
-    tmp.write_bytes(content)
-
-    return ingest(tmp)
-
-'''
-
-# --------------------------------------------------
-# DRAWING LOADER
-# --------------------------------------------------
 
 @st.cache_data(show_spinner=False)
 def load(name, content):
