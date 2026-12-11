@@ -86,6 +86,7 @@ def ensure_libredwg():
             "./configure",
             f"--prefix={INSTALL_DIR}",
             "--enable-release",
+            "--enable-release",
             "--disable-docs",
             "--disable-bindings",
             "--disable-shared"
