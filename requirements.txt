@@ -1,0 +1,9 @@
+# DWG quantity take-off. Python 3.10+ (tested on 3.12)
+ezdxf>=1.3          # reads DXF: entities, layers, blocks, viewports
+shapely>=2.0        # wall geometry: polygon union, junctions
+openpyxl>=3.1       # reads and writes the Excel BOQ
+pandas>=2.0         # tables in the Streamlit app
+matplotlib>=3.7     # renders symbol thumbnails for the vision step
+streamlit>=1.30     # the web app
+rank_bm25>=0.2      # keyword search over the book text (not needed by the app)
+pytest>=7.0         # tests

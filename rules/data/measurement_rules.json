@@ -1,0 +1,1026 @@
+{
+ "meta": {
+  "source": "B.N. Dutta, Estimating and Costing in Civil Engineering, 28e (Ch.14 based on IS 1200; Ch.2; Ch.5)",
+  "status": "DRAFT - read from OCR text; painting factors verified on page image; bar weights checked against the book examples; needs civil-engineer review",
+  "chapters_read": [
+   "Ch.14 (measurement rules)",
+   "Ch.2 (wall methods)",
+   "Ch.5 (reinforcement)"
+  ],
+  "todo": [
+   "Ch.7 road earthwork details",
+   "Ch.5 slab/column worked examples",
+   "Ch.3 deduction tables"
+  ]
+ },
+ "parameters": {
+  "rounding": {
+   "dimension_m": 0.01,
+   "area_sqm": 0.01,
+   "volume_cum": 0.01,
+   "thin_member_thickness_m": 0.005
+  },
+  "no_deduction_up_to_sqm": {
+   "concrete": 0.1,
+   "brickwork": 0.1,
+   "stone_masonry": 0.1,
+   "ceiling": 0.4,
+   "roof_covering": 0.4,
+   "expanded_metal": 0.2
+  },
+  "plaster_openings": {
+   "none_up_to_sqm": 0.5,
+   "one_face_up_to_sqm": 3.0,
+   "note": "<=0.5: no deduction, no reveals added. 0.5-3.0: deduct one face; other face allowed for jambs/soffits/sills. >3.0: deduct both faces and measure jambs, soffits, sills."
+  },
+  "fill_shrinkage": {
+   "ordinary": 0.1,
+   "heavy_machinery": 0.05
+  },
+  "corrugation_addition": {
+   "corrugated_iron": 0.14,
+   "ac_large_corrugation": 0.2,
+   "ac_semi_corrugated": 0.1
+  },
+  "paint_factor": {
+   "panelled_framed_braced_door_window": 1.125,
+   "fully_glazed_door_window": 0.5,
+   "part_panelled_part_glazed": 1.0,
+   "flush_door": 1.0,
+   "flush_venetian_louvered": 1.5,
+   "boarding_with_cover_fillets": 1.05,
+   "roof_battens": 0.75,
+   "trellis_jaffri": 2.0,
+   "guard_bars_grills_railings_expanded_metal": 1.0,
+   "corrugated_iron_sheet": 1.14,
+   "ac_corrugated_sheet": 1.2,
+   "ac_semi_corrugated_sheet": 1.1,
+   "steel_rolling_shutter": 1.25,
+   "applies": "multiplied on flat measured area; 'each side' items give a factor per painted side",
+   "verified": "all 13 values checked on the page image (printed p.616)"
+  },
+  "brick_thickness": {
+   "half_brick_module_m": 0.1,
+   "half_brick_9inch_m": 0.114,
+   "max_multiple_bricks": 3,
+   "fraction_rule": "fraction <= 0.02 m: actual; fraction > 0.02 m: full half brick. Above 3 bricks: actual to nearest 0.01 m."
+  },
+  "skirting_rm_up_to_height_m": 0.3,
+  "plaster_band_rm_up_to_width_m": 0.3,
+  "plaster_exterior_stage": {
+   "above_height_m": 10.0,
+   "stage_m": 3.0
+  },
+  "surface_excavation": {
+   "min_width_m": 1.5,
+   "min_plan_area_sqm": 10.0,
+   "max_depth_m": 0.3
+  },
+  "surface_dressing_max_depth_m": 0.15,
+  "cc_road_formwork_included_up_to_thickness_m": 0.2,
+  "lead_lift": {
+   "lead_m": 30,
+   "lift_m": 1.5,
+   "note": "ISI lead unit is 50 m"
+  },
+  "painting_rm_up_to_width_m": 0.15,
+  "manhole_depth_classes_m": {
+   "shallow_up_to": 2.1,
+   "deep_up_to": 4.2,
+   "extra_deep_up_to": 6.0,
+   "ocr_uncertain": true
+  },
+  "point_wiring_classes_m": {
+   "short_up_to": 3,
+   "medium_up_to": 6,
+   "long_up_to": 10,
+   "ocr_uncertain": true
+  },
+  "steel_unit": {
+   "book": "quintal",
+   "app": "MT",
+   "quintal_to_kg": 100
+  },
+  "steel_density_kg_per_cum": 7850,
+  "steel_percent": {
+   "ranges": {
+    "lintel_slab": [
+     0.7,
+     1.0
+    ],
+    "beam": [
+     1.0,
+     2.0
+    ],
+    "column": [
+     1.0,
+     5.0
+    ],
+    "foundation": [
+     0.5,
+     0.8
+    ]
+   },
+   "defaults_from_book_example_p215": {
+    "footing": 0.5,
+    "beam": 1.0,
+    "column": 1.5,
+    "chajja": 0.5,
+    "slab": 0.8,
+    "lintel": 0.8
+   },
+   "note": "foundation upper bound and column upper bound read from OCR; confirm. Defaults are the percentages the book's Example 1 uses."
+  },
+  "bar": {
+   "hook_factor": 9,
+   "bent_up_extra_factor": {
+    "45": 0.42,
+    "30": 0.27
+   },
+   "stirrup_extra_m_default": 0.2,
+   "weight_divisor": 162
+  },
+  "covers_m": {
+   "end_side": [
+    0.04,
+    0.05
+   ],
+   "slab_top_bottom": [
+    0.012,
+    0.02
+   ],
+   "beam_top_bottom": [
+    0.025,
+    0.05
+   ]
+  },
+  "footing_offset_m": {
+   "concrete": [
+    0.1,
+    0.2
+   ],
+   "brick_standard": 0.05,
+   "brick_traditional": 0.057
+  }
+ },
+ "rules": [
+  {
+   "id": "GEN.NET",
+   "category": "general",
+   "item": "All work measured net, finished item",
+   "unit": null,
+   "formula": null,
+   "notes": "Same work under different conditions or nature is measured under separate items.",
+   "page": 602,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "GEN.ORDER",
+   "category": "general",
+   "item": "Order of booking dimensions",
+   "unit": null,
+   "formula": "L, then B, then H/D/T",
+   "notes": "Length, breadth, height or depth or thickness.",
+   "page": 602,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "GEN.ROUND",
+   "category": "general",
+   "item": "Rounding",
+   "unit": null,
+   "formula": null,
+   "notes": "Dimensions 0.01 m; areas 0.01 sq m; volumes 0.01 cu m. Slab/beam/partition thickness 0.005 m.",
+   "page": 602,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "GEN.LEVELS",
+   "category": "general",
+   "item": "Height bands",
+   "unit": null,
+   "formula": null,
+   "notes": "Structural concrete, brickwork and stone: foundation to plinth, plinth to first floor, and so on, measured separately. Parapet goes with the storey below.",
+   "page": 602,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "GEN.UNITS",
+   "category": "general",
+   "item": "Principle of units",
+   "unit": null,
+   "formula": null,
+   "notes": "Mass/thick work: Cu.M. Shallow/thin/surface work: Sq.M. Long thin work: Rmt. Piece or job work: Nos.",
+   "page": 603,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EW.EXC.FOUND",
+   "category": "earthwork",
+   "item": "Excavation in foundations and trenches",
+   "unit": "Cu.M",
+   "formula": "L x B x D",
+   "notes": "Classify by kind of soil and by depth. Trench bottom width = concrete width; depth taken vertical even if sides are sloped. Includes throwing 1 m clear. No deduction for deadmen.",
+   "page": 603,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EW.EXC.SURFACE",
+   "category": "earthwork",
+   "item": "Surface excavation",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "Applies when width > 1.5 m and plan area > 10 sq m and depth <= 0.30 m.",
+   "page": 604,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EW.FILL",
+   "category": "earthwork",
+   "item": "Return, fill and ram",
+   "unit": "Cu.M",
+   "formula": "L x B x D",
+   "notes": "Layers of 20 cm, with watering, ramming and levelling; separate item from excavation.",
+   "page": 603,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EW.FILL.BANK",
+   "category": "earthwork",
+   "item": "Filling or banking (profile)",
+   "unit": "Cu.M",
+   "formula": "L x 1/2 x (top width + bottom width) x height",
+   "notes": "If measured as filled: deduct shrinkage 10% (ordinary) or 5% (heavy machinery consolidation).",
+   "page": 603,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EW.DRESS",
+   "category": "earthwork",
+   "item": "Surface dressing",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "Removing vegetation and irregularities not exceeding 15 cm deep.",
+   "page": 604,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EW.TIMBER",
+   "category": "earthwork",
+   "item": "Timbering of trench sides",
+   "unit": "Sq.M",
+   "formula": "length x depth (both sides taken as one)",
+   "notes": "Classes: depth <= 1.5 m, 1.5-5 m, > 5 m.",
+   "page": 604,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.PCC",
+   "category": "concrete",
+   "item": "Plain cement concrete",
+   "unit": "Cu.M",
+   "formula": "L x B x T",
+   "notes": "Dimensions to nearest 1 cm; slab/beam/partition thickness to 0.5 cm. No deduction for openings up to 0.1 sq m.",
+   "page": 604,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.RCC",
+   "category": "concrete",
+   "item": "Reinforced cement concrete",
+   "unit": "Cu.M",
+   "formula": "L x B x T (excluding steel)",
+   "notes": "Separate items for slab, beam, lintel, column, chajja, staircase, foundation, raft, footing. Steel volume is not deducted.",
+   "page": 605,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.FORM",
+   "category": "concrete",
+   "item": "Formwork (if paid separately)",
+   "unit": "Sq.M",
+   "formula": "actual surface in contact with concrete",
+   "notes": "Normally included in the RCC rate. For slabs, chajjas, arches: bottom only, vertical edges not measured.",
+   "page": 604,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.STEEL",
+   "category": "concrete",
+   "item": "Bar reinforcement",
+   "unit": "MT",
+   "formula": "sum of (length x weight per m) by diameter",
+   "notes": "Book unit is quintal (1 quintal = 100 kg). Includes authorised overlaps, hooks, cranks. Binding wire not measured.",
+   "page": 604,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.CHAJJA",
+   "category": "concrete",
+   "item": "Chajja (alternative)",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "State projection and average thickness.",
+   "page": 605,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.JOINT",
+   "category": "concrete",
+   "item": "Expansion joints",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "State depth, width and filling material.",
+   "page": 605,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.DPC",
+   "category": "concrete",
+   "item": "Damp proof course",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "Horizontal and vertical DPC measured separately.",
+   "page": 605,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.PRECAST",
+   "category": "concrete",
+   "item": "Precast concrete",
+   "unit": "Cu.M",
+   "formula": "L x B x T",
+   "notes": "Includes moulds, finish, hoisting and setting.",
+   "page": 605,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "CON.ROAD",
+   "category": "concrete",
+   "item": "Cement concrete road",
+   "unit": "Cu.M",
+   "formula": "L x B x T",
+   "notes": "Formwork included when thickness <= 20 cm; measured separately above 20 cm.",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MAS.BRICK",
+   "category": "masonry",
+   "item": "Brickwork",
+   "unit": "Cu.M",
+   "formula": "L x thickness x H",
+   "notes": "Thickness in multiples of half brick up to 3 bricks (see parameters). No deduction for openings <= 0.1 sq m, ends of joists/beams/lintels, or bearings <= 10 cm thick not covering full wall width. Scaffolding not measured.",
+   "page": 605,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MAS.PARTITION",
+   "category": "masonry",
+   "item": "Half-brick partition wall",
+   "unit": "Sq.M",
+   "formula": "L x H",
+   "notes": "State thickness. Reinforcement included.",
+   "page": 607,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MAS.STONE",
+   "category": "masonry",
+   "item": "Stone masonry",
+   "unit": "Cu.M",
+   "formula": "L x thickness x H",
+   "notes": "Thickness to nearest 1 cm; deductions as for brickwork.",
+   "page": 607,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MAS.EDGING",
+   "category": "masonry",
+   "item": "Brick edging",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "",
+   "page": 607,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.CARP",
+   "category": "woodwork",
+   "item": "Carpenter's work",
+   "unit": "Cu.M",
+   "formula": "L x B x T",
+   "notes": "Length to nearest 2 cm, width and thickness to 2 mm.",
+   "page": 608,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.JOIN",
+   "category": "woodwork",
+   "item": "Joinery",
+   "unit": "Sq.M",
+   "formula": "surface area",
+   "notes": "State thickness.",
+   "page": 609,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.SHUTTER",
+   "category": "woodwork",
+   "item": "Door and window shutters",
+   "unit": "Sq.M",
+   "formula": "closed width x closed height",
+   "notes": "Measured from inside after closing, excluding chaukhat. Glazing not measured separately.",
+   "page": 609,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.GLASS",
+   "category": "woodwork",
+   "item": "Glass panes",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "Dimensions to nearest 5 mm.",
+   "page": 609,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.CHAUKHAT",
+   "category": "woodwork",
+   "item": "Door/window frames (chaukhat)",
+   "unit": "Cu.M",
+   "formula": "sight length (+ tenons) x section",
+   "notes": "",
+   "page": 610,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.HANDRAIL",
+   "category": "woodwork",
+   "item": "Hand rails",
+   "unit": "Rmt",
+   "formula": "length along top centre line",
+   "notes": "",
+   "page": 610,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WD.HARDWARE",
+   "category": "woodwork",
+   "item": "Builder's hardware and small fittings",
+   "unit": "Nos",
+   "formula": "count",
+   "notes": "",
+   "page": 610,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.STRUCT",
+   "category": "steel",
+   "item": "Structural steel",
+   "unit": "MT",
+   "formula": "sum of (length x weight per m)",
+   "notes": "No deduction for rivet or bolt holes. Cleats, gussets, bolts, nuts added to weight.",
+   "page": 610,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.BOLT",
+   "category": "steel",
+   "item": "Bolts and anchor bolts",
+   "unit": "MT",
+   "formula": "weight",
+   "notes": "Grouped by diameter.",
+   "page": 610,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.GRILL",
+   "category": "steel",
+   "item": "Grills, gratings, ladders, brackets",
+   "unit": "MT",
+   "formula": "weight (or Sq.M if specified)",
+   "notes": "",
+   "page": 610,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.RAILING",
+   "category": "steel",
+   "item": "Railings",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "State height.",
+   "page": 611,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.EXPMET",
+   "category": "steel",
+   "item": "Expanded metal / wire netting",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "No deduction for openings up to 0.2 sq m.",
+   "page": 611,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.FENCE",
+   "category": "steel",
+   "item": "Wire fencing",
+   "unit": "Rmt",
+   "formula": "length x number of lines",
+   "notes": "",
+   "page": 611,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.ROLLSHUT",
+   "category": "steel",
+   "item": "Rolling shutters",
+   "unit": "Sq.M",
+   "formula": "clear width x height, measured flat",
+   "notes": "Includes guides, spring mechanism, top cover, bottom rail, locking.",
+   "page": 612,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.DOORWIN",
+   "category": "steel",
+   "item": "Steel doors and windows",
+   "unit": "Sq.M",
+   "formula": "W x H",
+   "notes": "State sizes and number.",
+   "page": 612,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "ST.LIGHTNING",
+   "category": "steel",
+   "item": "Lightning conductor tape",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "",
+   "page": 612,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RF.COVER",
+   "category": "roof",
+   "item": "Roof covering (sheets, tiles)",
+   "unit": "Sq.M",
+   "formula": "net laid area",
+   "notes": "No allowance for laps. Corrugated sheets measured flat, not girthed. Openings up to 0.4 sq m: not deducted (OCR unclear; confirm).",
+   "page": 612,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RF.RIDGE",
+   "category": "roof",
+   "item": "Ridges, hips, valleys, flashings",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "State girth.",
+   "page": 612,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RF.TERRACE",
+   "category": "roof",
+   "item": "Flat terraced roof treatment",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "Top and underside finish included.",
+   "page": 613,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RF.RWP",
+   "category": "roof",
+   "item": "Rain water pipe and gutter",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "Bends and specials included. Brackets measured separately by weight.",
+   "page": 613,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RF.CEIL",
+   "category": "roof",
+   "item": "Ceiling",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "No deduction for openings up to 0.4 sq m.",
+   "page": 614,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FL.FLOOR",
+   "category": "floors",
+   "item": "Floors and pavings",
+   "unit": "Sq.M",
+   "formula": "net area",
+   "notes": "State thickness and material. Underlayer in Cu.M.",
+   "page": 614,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FL.SKIRT",
+   "category": "floors",
+   "item": "Skirting and dado",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "Height <= 30 cm: Rmt. Height > 30 cm: Sq.M.",
+   "page": 614,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FN.PLASTER",
+   "category": "finishes",
+   "item": "Plastering",
+   "unit": "Sq.M",
+   "formula": "L x H (dimensions before plastering)",
+   "notes": "Height from floor/skirting to ceiling. Exterior above 10 m measured separately in stages of 3 m. Bands <= 30 cm in Rmt. Deductions: see parameters.",
+   "page": 614,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FN.POINT",
+   "category": "finishes",
+   "item": "Pointing",
+   "unit": "Sq.M",
+   "formula": "flat surface area",
+   "notes": "Deductions as for plastering.",
+   "page": 615,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FN.WASH",
+   "category": "finishes",
+   "item": "White/colour washing, distempering",
+   "unit": "Sq.M",
+   "formula": "flat area",
+   "notes": "Deductions as for plastering. Corrugated surfaces: add percentage (see parameters).",
+   "page": 615,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FN.PAINT",
+   "category": "finishes",
+   "item": "Painting",
+   "unit": "Sq.M",
+   "formula": "flat area x multiplying factor",
+   "notes": "Doors/windows measured closed and flat, not girthed. Width or girth <= 15 cm: Rmt.",
+   "page": 615,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "FN.PAINT.PIPE",
+   "category": "finishes",
+   "item": "Painting of eaves, gutters, pipes",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "State size and girth.",
+   "page": 616,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "SA.PIPE",
+   "category": "sanitary",
+   "item": "Pipes",
+   "unit": "Rmt",
+   "formula": "length along centre line",
+   "notes": "Fittings included; classify by type, diameter, joint.",
+   "page": 617,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "SA.FIXTURE",
+   "category": "sanitary",
+   "item": "Fixtures, traps, valves, gullies",
+   "unit": "Nos",
+   "formula": "count",
+   "notes": "State size.",
+   "page": 617,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "SA.MANHOLE",
+   "category": "sanitary",
+   "item": "Manholes",
+   "unit": "Nos",
+   "formula": "count by depth class",
+   "notes": "Up to 6 m depth enumerated; classes in parameters.",
+   "page": 617,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EL.POINT",
+   "category": "electrical",
+   "item": "Point wiring",
+   "unit": "Nos",
+   "formula": "count by point type",
+   "notes": "",
+   "page": 618,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "EL.CIRCUIT",
+   "category": "electrical",
+   "item": "Circuit wiring",
+   "unit": "Rmt",
+   "formula": "length",
+   "notes": "",
+   "page": 618,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RD.METAL",
+   "category": "road",
+   "item": "Road metal / ballast / grit",
+   "unit": "Cu.M",
+   "formula": "stack volume",
+   "notes": "Boulder: deduct 10% for voids.",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RD.SOLING",
+   "category": "road",
+   "item": "Soling",
+   "unit": "Sq.M",
+   "formula": "L x B (brick) / Cu.M (boulder)",
+   "notes": "",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RD.SUBGRADE",
+   "category": "road",
+   "item": "Sub-grade / formation",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "Excavation not exceeding 15 cm.",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RD.SUBBASE",
+   "category": "road",
+   "item": "Sub-base and light wearing surfaces",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "State minimum thickness.",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RD.BITUMEN",
+   "category": "road",
+   "item": "Tar and bitumen surfacing",
+   "unit": "Sq.M",
+   "formula": "L x B",
+   "notes": "State binder quantity and stone grit.",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "RD.BERM",
+   "category": "road",
+   "item": "Side berms",
+   "unit": "km",
+   "formula": "length",
+   "notes": "Both sides under one linear measurement.",
+   "page": 619,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "DM.GEN",
+   "category": "demolition",
+   "item": "Dismantling and demolition",
+   "unit": "same as construction",
+   "formula": "same as construction",
+   "notes": "Dismantled doors and windows enumerated with size. Plaster thickness excluded from wall.",
+   "page": 620,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MT.BRICK",
+   "category": "materials",
+   "item": "Bricks and tiles",
+   "unit": "Nos",
+   "formula": "count",
+   "notes": "",
+   "page": 620,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MT.CEMENT",
+   "category": "materials",
+   "item": "Cement",
+   "unit": "MT",
+   "formula": "weight",
+   "notes": "50 kg bags.",
+   "page": 620,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "MT.AGGREGATE",
+   "category": "materials",
+   "item": "Sand, ballast, grit, stone",
+   "unit": "Cu.M",
+   "formula": "stack volume",
+   "notes": "",
+   "page": 620,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.14"
+  },
+  {
+   "id": "WALL.M1",
+   "category": "walls",
+   "item": "Long wall / short wall method (separate walls)",
+   "unit": "Cu.M",
+   "formula": "long wall = centre length + 1 breadth; short wall = centre length - 1 breadth; then x breadth x height",
+   "notes": "Long walls out-to-out, short (cross) walls in-to-in. Footings: each footing taken separately with its own breadth. The wall taken first is the long wall.",
+   "page": 29,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.2"
+  },
+  {
+   "id": "WALL.M2",
+   "category": "walls",
+   "item": "Centre line method",
+   "unit": "Cu.M",
+   "formula": "total centre length of one wall type x breadth x height",
+   "notes": "Walls of one type taken together; each type separately. Corners: no correction. Each T-junction: deduct half the item's breadth from the total centre length. A wall meeting from both sides counts as two junctions.",
+   "page": 46,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.2"
+  },
+  {
+   "id": "WALL.FOOTING",
+   "category": "walls",
+   "item": "Footing offsets",
+   "unit": "Cu.M",
+   "formula": "long wall footing length = previous - 2 x offset; short wall = previous + 2 x offset",
+   "notes": "Concrete offset each side 0.10-0.20 m; brick footing offset 0.05 m (standard bricks) or 0.057 m (traditional).",
+   "page": 30,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.2"
+  },
+  {
+   "id": "WALL.SYMMETRIC",
+   "category": "walls",
+   "item": "Symmetrical foundation",
+   "unit": "Cu.M",
+   "formula": "same centre line for excavation, concrete, footings, plinth and superstructure",
+   "notes": "Applies to symmetrical footings on both sides of the wall.",
+   "page": 29,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.2"
+  },
+  {
+   "id": "RCC.ITEMS",
+   "category": "reinforcement",
+   "item": "R.C.C. is two items",
+   "unit": "Cu.M + MT",
+   "formula": "concrete (incl. shuttering, binding) in Cu.M; steel and bending separately by weight",
+   "notes": "No deduction of steel volume from concrete. Binding wire not taken separately.",
+   "page": 213,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  },
+  {
+   "id": "RCC.STEEL.PCT",
+   "category": "reinforcement",
+   "item": "Steel by percentage of concrete (when no bar schedule)",
+   "unit": "MT",
+   "formula": "concrete volume x percentage x 7850 kg/Cu.M",
+   "notes": "Use only when detailed drawings are not available; label as an estimate. Steel density 78.5 quintal/Cu.M.",
+   "page": 213,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  },
+  {
+   "id": "RCC.COVER",
+   "category": "reinforcement",
+   "item": "Concrete cover",
+   "unit": "m",
+   "formula": "end/side 0.04-0.05; slab top/bottom 0.012-0.02; beam top/bottom 0.025-0.05",
+   "notes": "",
+   "page": 213,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  },
+  {
+   "id": "RCC.HOOK",
+   "category": "reinforcement",
+   "item": "Hook",
+   "unit": "m",
+   "formula": "one hook = 9 x d; straight bar hooked both ends = L + 18 x d",
+   "notes": "L = member length minus two end covers.",
+   "page": 213,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  },
+  {
+   "id": "RCC.BENTUP",
+   "category": "reinforcement",
+   "item": "Bent-up (cranked) bar extra length",
+   "unit": "m",
+   "formula": "45 deg: 0.42 x d per bend (0.9 x d for two, book approx.); 30 deg: 0.27 x d per crank (0.6 x d for two)",
+   "notes": "d = vertical distance between centres of upper and lower arms = member depth - top cover - bottom cover.",
+   "page": 213,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  },
+  {
+   "id": "RCC.STIRRUP",
+   "category": "reinforcement",
+   "item": "Stirrup length",
+   "unit": "m",
+   "formula": "2 x (width + depth of stirrup) + extra",
+   "notes": "Book examples add 0.20 m extra (p.237), or hooks 18d + 0.30 m (p.233). The allowance is an estimator choice; confirm.",
+   "page": 237,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  },
+  {
+   "id": "RCC.BARWEIGHT",
+   "category": "reinforcement",
+   "item": "Bar weight per metre",
+   "unit": "kg/m",
+   "formula": "d_mm^2 / 162",
+   "notes": "Matches the book's examples: 10 mm 0.62, 12 mm 0.89, 20 mm 2.47, 22 mm 2.98 kg/m (pp.233, 237, 263).",
+   "page": 233,
+   "status": "draft",
+   "source": "Estimating & Costing (Dutta) 28e, Ch.5"
+  }
+ ]
+}

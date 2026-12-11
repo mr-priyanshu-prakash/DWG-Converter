@@ -1,0 +1,21 @@
+# ---- private / copyrighted inputs: never commit ----
+*.dwg
+*.dxf
+*.pdf
+*.xlsx
+*.xls
+*.jsonl
+/data/
+/demo/
+# ingested drawing outputs and any other JSON, except the two rule tables the app needs
+*.json
+!classify/rules.json
+!rules/data/measurement_rules.json
+# secrets and local files
+.env
+.streamlit/secrets.toml
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
