@@ -505,49 +505,20 @@ def load(name, content):
 
 '''
 
-logger = logging.getLogger("dwg_pipeline")
-logger.setLevel(logging.INFO)
-
+# --------------------------------------------------
+# DRAWING LOADER
+# --------------------------------------------------
 
 @st.cache_data(show_spinner=False)
 def load(name, content):
 
-    started = time.time()
+    if name.lower().endswith(".json"):
+        return json.loads(content)
 
-    logger.info("PIPELINE START | file=%s | size=%s",
-                name, len(content))
+    tmp = Path(tempfile.mkdtemp()) / name
+    tmp.write_bytes(content)
 
-    try:
-        if name.lower().endswith(".json"):
-            logger.info("JSON parsing started")
-            import json
-            data = json.loads(content)
-            logger.info("JSON parsing completed")
-            return data
-
-        tmp = Path(tempfile.mkdtemp()) / name
-        tmp.write_bytes(content)
-
-        logger.info("TEMP FILE CREATED | path=%s", tmp)
-
-        logger.info("INGEST STARTED")
-        from ingest.pipeline import ingest
-
-        data = ingest(tmp)
-
-        logger.info(
-            "INGEST COMPLETED | elapsed=%.2fs",
-            time.time() - started
-        )
-
-        return data
-
-    except Exception:
-        logger.exception(
-            "PIPELINE FAILED | elapsed=%.2fs",
-            time.time() - started
-        )
-        raise
+    return ingest(tmp)
 
 # --------------------------------------------------
 # DRAWING ANALYSIS
