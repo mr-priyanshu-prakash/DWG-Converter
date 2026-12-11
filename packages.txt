@@ -11,3 +11,4 @@ git
 gettext
 autopoint
 ca-certificates
+libplot-dev
