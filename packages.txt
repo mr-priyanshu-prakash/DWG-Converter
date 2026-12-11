@@ -1,0 +1,13 @@
+build-essential
+gcc
+g++
+make
+autoconf
+automake
+libtool
+libtool-bin
+pkg-config
+git
+gettext
+autopoint
+ca-certificates

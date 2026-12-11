@@ -1,4 +1,5 @@
 """Step 1: validate an uploaded file and convert DWG -> DXF (LibreDWG)."""
+from .libredwg_setup import ensure_libredwg
 import hashlib, logging, shutil, subprocess
 from pathlib import Path
 
@@ -45,7 +46,7 @@ def validate(path: Path) -> dict:
         info["dwg_version"] = f"{magic} ({DWG_VERSIONS[magic]})"
     return info
 
-
+'''
 def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
     """Run LibreDWG's dwg2dxf in a subprocess with a timeout."""
     exe = shutil.which("dwg2dxf")
@@ -65,6 +66,61 @@ def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
         raise IngestError("DWG could not be converted. Try exporting it as DXF from AutoCAD.")
     if r.returncode != 0:
         log.warning("dwg2dxf finished with warnings rc=%s", r.returncode)
+    return dxf
+'''
+
+def dwg_to_dxf(dwg: Path, out_dir: Path) -> Path:
+    """Convert DWG to DXF using LibreDWG."""
+
+    exe = shutil.which("dwg2dxf")
+    env = None
+
+    if not exe:
+        try:
+            exe, env = ensure_libredwg()
+        except Exception as exc:
+            log.exception("LibreDWG installation failed")
+            raise IngestError(
+                f"DWG converter installation failed: {exc}"
+            ) from exc
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    dxf = out_dir / (Path(dwg).stem + ".dxf")
+    dxf.unlink(missing_ok=True)
+
+    try:
+        r = subprocess.run(
+            [exe, "-y", "-o", str(dxf), str(dwg)],
+            capture_output=True,
+            text=True,
+            timeout=TIMEOUT_S,
+            env=env
+        )
+
+    except subprocess.TimeoutExpired:
+        raise IngestError(
+            f"Conversion timed out after {TIMEOUT_S}s."
+        )
+
+    if not dxf.exists() or dxf.stat().st_size == 0:
+        log.error(
+            "dwg2dxf failed rc=%s stderr=%s",
+            r.returncode,
+            r.stderr[-1000:]
+        )
+
+        raise IngestError(
+            "DWG conversion failed. "
+            "Check the DWG version and LibreDWG compatibility."
+        )
+
+    if r.returncode != 0:
+        log.warning(
+            "dwg2dxf returned warnings: %s",
+            r.stderr[-1000:]
+        )
+
     return dxf
 
 
